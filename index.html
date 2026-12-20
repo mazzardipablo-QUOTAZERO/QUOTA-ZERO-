@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUOTA ZERO — Protocollo</title>
+  <style>
+    :root {
+      --bg: #07090b;
+      --panel: #101518;
+      --panel-2: #161d21;
+      --border: #243036;
+      --text: #eef5f2;
+      --muted: #8fa19a;
+      --accent: #00f58d;
+      --accent-dim: rgba(0, 245, 141, 0.14);
+      --warn: #ffbe0b;
+      --danger: #ff3b5c;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #11211b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+      background: #090d0b;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.warn { color: var(--warn); }
+    .stat-value.danger { color: var(--danger); }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06110b;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(255, 59, 92, 0.16);
+      color: #ff8095;
+      border: 1px solid rgba(255, 59, 92, 0.45);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #05160b;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      flex: 1;
+      min-width: 110px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .tab.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lock-banner {
+      background: rgba(255, 59, 92, 0.14);
+      border: 1px solid var(--danger);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mission {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mission small { color: var(--muted); display: block; margin-top: 3px; }
+
+    .log {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      font-size: 13px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .row-actions > * { flex: 1; min-width: 160px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge-logo">QZ</div>
+        <div>
+          <h1>QUOTA ZERO</h1>
+          <div class="sub" id="playerMeta">In attesa di registrazione</div>
+        </div>
+      </div>
+      <a class="btn-link btn-wa" style="width:auto;padding:10px 14px;" href="https://chat.whatsapp.com/JY4aOwULyWA6AKQVJc1LFq?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </div>
+
+    <!-- REGISTRAZIONE -->
+    <section class="card" id="registerView">
+      <h2 style="margin:0 0 8px;">Registrazione Protocollo</h2>
+      <p class="sub" style="margin:0 0 14px;">Riceverai un ID univoco #QZ-xxx e il salvataggio automatico sul dispositivo.</p>
+      <label for="nicknameInput">Nickname partecipante</label>
+      <input id="nicknameInput" type="text" maxlength="24" placeholder="Es. Marco" />
+
+      <label for="classSelect">Classe iniziale</label>
+      <select id="classSelect">
+        <option value="Ghetto">Ghetto (base)</option>
+        <option value="Transit">Transit (intermedia)</option>
+        <option value="Reserve">Reserve (alta)</option>
+      </select>
+
+      <div class="row-actions">
+        <button class="btn-primary" id="startBtn" type="button">Entra nel Protocollo</button>
+        <a class="btn-link btn-wa" href="https://chat.whatsapp.com/JY4aOwULyWA6AKQVJc1LFq?s=cl&p=a&iam=2" target="_blank" rel="noopener">Entra nel Gruppo WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- APP PRINCIPALE -->
+    <main id="appView" class="hidden">
+      <div class="lock-banner hidden" id="lockBanner">
+        <strong>SYNC 8H SCADUTO — ACCOUNT BLOCCATO</strong>
+        <div class="sub" style="margin:6px 0 10px;">Invia il report obbligatorio per sbloccare le missioni e aggiornare il ciclo.</div>
+        <button class="btn-primary" id="unlockSyncBtn" type="button">Invia Report Sync 8 Ore</button>
+      </div>
+
+      <section class="card">
+        <div class="grid-2">
+          <div class="stat">
+            <div class="stat-label">Time Units (TU)</div>
+            <div class="stat-value" id="tuDisplay">02:00:00</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Sync Obbligatorio (8h)</div>
+            <div class="stat-value warn" id="syncDisplay">08:00:00</div>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn-secondary" id="syncNowBtn" type="button">Report Sync 8h</button>
+          <a class="btn-link btn-wa" href="https://chat.whatsapp.com/JY4aOwULyWA6AKQVJc1LFq?s=cl&p=a&iam=2" target="_blank" rel="noopener">Apri Gruppo WhatsApp</a>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="missionsTab" type="button">Obiettivi</button>
+        <button class="tab" data-tab="boardTab" type="button">Classifica</button>
+        <button class="tab" data-tab="logTab" type="button">Registro</button>
+      </div>
+
+      <section class="card" id="missionsTab">
+        <h3 style="margin:0 0 10px;">Obiettivi & Verifica Testimone</h3>
+        <div id="missionsList"></div>
+
+        <label for="witnessPinInput" style="margin-top:12px;">PIN Testimone (4 cifre, per missioni verificate)</label>
+        <input id="witnessPinInput" type="text" inputmode="numeric" maxlength="4" placeholder="Es. 4821" />
+
+        <div class="row-actions">
+          <button class="btn-primary" id="claimWitnessBtn" type="button">Conferma con PIN (+30m)</button>
+          <button class="btn-danger" id="bluffBtn" type="button">Segnala Bluff (-2x = -60m)</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="boardTab">
+        <h3 style="margin:0 0 10px;">Classifica Locale</h3>
+        <div id="leaderboardList"></div>
+      </section>
+
+      <section class="card hidden" id="logTab">
+        <h3 style="margin:0 0 10px;">Registro Eventi</h3>
+        <div class="log" id="logList"></div>
+        <div class="row-actions">
+          <button class="btn-secondary" id="copyReportBtn" type="button">Copia Report per WhatsApp</button>
+          <button class="btn-danger" id="resetBtn" type="button">Reset Dati Locali</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "quota_zero_state_v1";
+    const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
+    const DEFAULT_TU_MS = 2 * 60 * 60 * 1000;
+
+    const MISSIONS = [
+      { id: "m1", title: "Check-in Mattutino", rewardMs: 20 * 60 * 1000, desc: "Attività verificata senza testimone." },
+      { id: "m2", title: "Sfida Rapida Disciplina", rewardMs: 35 * 60 * 1000, desc: "Completamento rapido nel ciclo attivo." },
+      { id: "m3", title: "Turno Protocollo", rewardMs: 45 * 60 * 1000, desc: "Richiede PIN testimone per validazione." }
+    ];
+
+    let state = null;
+
+    function nowMs() { return Date.now(); }
+
+    function formatHMS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function addLog(text) {
+      const stamp = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+      state.logs.unshift(`[${stamp}] ${text}`);
+      state.logs = state.logs.slice(0, 40);
+    }
+
+    function saveState() {
+      if (!state) return;
+      state.lastTick = nowMs();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        const elapsed = Math.max(0, nowMs() - (parsed.lastTick || nowMs()));
+        parsed.tuMs = Math.max(0, (parsed.tuMs ?? DEFAULT_TU_MS) - elapsed);
+        parsed.syncRemainingMs = (parsed.syncRemainingMs ?? EIGHT_HOURS_MS) - elapsed;
+        parsed.locked = parsed.syncRemainingMs <= 0;
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function render() {
+      if (!state) {
+        document.getElementById("registerView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("playerMeta").textContent = "In attesa di registrazione";
+        return;
+      }
+
+      document.getElementById("registerView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("playerMeta").textContent = `${state.nickname} · ${state.id} · ${state.playerClass}`;
+
+      const tuEl = document.getElementById("tuDisplay");
+      tuEl.textContent = formatHMS(state.tuMs);
+      tuEl.className = "stat-value" + (state.tuMs <= 0 ? " danger" : "");
+
+      const syncEl = document.getElementById("syncDisplay");
+      syncEl.textContent = state.locked ? "BLOCCATO" : formatHMS(state.syncRemainingMs);
+      syncEl.className = "stat-value " + (state.locked ? "danger" : "warn");
+
+      document.getElementById("lockBanner").classList.toggle("hidden", !state.locked);
+
+      const missionsList = document.getElementById("missionsList");
+      missionsList.innerHTML = MISSIONS.map(m => `
+        <div class="mission">
+          <div>
+            <strong>${m.title} (+${Math.round(m.rewardMs / 60000)}m)</strong>
+            <small>${m.desc}</small>
+          </div>
+          <button class="btn-secondary" style="width:auto;padding:8px 12px;" data-mission="${m.id}" ${state.locked ? "disabled" : ""}>Completa</button>
+        </div>
+      `).join("");
+
+      missionsList.querySelectorAll("[data-mission]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const m = MISSIONS.find(x => x.id === btn.dataset.mission);
+          if (!m || state.locked) return;
+          state.tuMs += m.rewardMs;
+          addLog(`Obiettivo "${m.title}" completato (+${Math.round(m.rewardMs / 60000)}m TU).`);
+          saveState();
+          render();
+        });
+      });
+
+      const board = [
+        { id: state.id, name: state.nickname, cls: state.playerClass, tuMs: state.tuMs },
+        { id: "#QZ-104", name: "BetaTest_01", cls: "Transit", tuMs: 135 * 60 * 1000 },
+        { id: "#QZ-209", name: "Sentinel_X", cls: "Reserve", tuMs: 190 * 60 * 1000 }
+      ].sort((a, b) => b.tuMs - a.tuMs);
+
+      document.getElementById("leaderboardList").innerHTML = board.map((p, i) => `
+        <div class="mission">
+          <div><strong>#${i + 1} ${p.name}</strong><small>${p.id} · ${p.cls}</small></div>
+          <strong>${formatHMS(p.tuMs)}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("logList").innerHTML = (state.logs || [])
+        .map(entry => `<div class="log-item">${entry}</div>`)
+        .join("") || `<div class="log-item">Nessun evento registrato.</div>`;
+    }
+
+    function doSyncReport() {
+      state.syncRemainingMs = EIGHT_HOURS_MS;
+      state.locked = false;
+      addLog("Report 8h inviato: ciclo sincronizzato.");
+      saveState();
+      render();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const nick = document.getElementById("nicknameInput").value.trim() || "Giocatore";
+      const cls = document.getElementById("classSelect").value;
+      const code = String(Math.floor(100 + Math.random() * 900));
+      state = {
+        id: `#QZ-${code}`,
+        nickname: nick,
+        playerClass: cls,
+        tuMs: DEFAULT_TU_MS,
+        syncRemainingMs: EIGHT_HOURS_MS,
+        locked: false,
+        lastTick: nowMs(),
+        logs: [`Registrazione completata come ${nick} (${cls}).`]
+      };
+      saveState();
+      render();
+    });
+
+    document.getElementById("syncNowBtn").addEventListener("click", doSyncReport);
+    document.getElementById("unlockSyncBtn").addEventListener("click", doSyncReport);
+
+    document.getElementById("claimWitnessBtn").addEventListener("click", () => {
+      if (!state || state.locked) return;
+      const pin = document.getElementById("witnessPinInput").value.trim();
+      if (!/^\d{4}$/.test(pin)) {
+        addLog("PIN testimone non valido: inserisci 4 cifre.");
+        saveState();
+        render();
+        return;
+      }
+      state.tuMs += 30 * 60 * 1000;
+      addLog(`Verifica testimone OK (PIN ${pin}): +30m TU.`);
+      document.getElementById("witnessPinInput").value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("bluffBtn").addEventListener("click", () => {
+      if (!state) return;
+      const penalty = 60 * 60 * 1000;
+      state.tu
