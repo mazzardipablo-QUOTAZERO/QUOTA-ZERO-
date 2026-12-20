@@ -1,0 +1,9 @@
+{
+  "name": "QUOTA ZERO",
+  "short_name": "QUOTA ZERO",
+  "start_url": "/QUOTA-ZERO-/",
+  "scope": "/QUOTA-ZERO-/",
+  "display": "standalone",
+  "background_color": "#0b0f0d",
+  "theme_color": "#00f58d"
+}
