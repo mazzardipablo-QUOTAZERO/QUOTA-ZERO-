@@ -506,4 +506,19 @@
     document.getElementById("bluffBtn").addEventListener("click", () => {
       if (!state) return;
       const penalty = 60 * 60 * 1000;
-      state.tu
+      state.tuMs = Math.max(0, state.tuMs - penalty);
+  addLog("Segnalazione bluff: -60m TU.");
+  saveState();
+  render();
+});
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/QUOTA-ZERO-/sw.js");
+    });
+  }
+  </script>
+</body>
+</html>
+
