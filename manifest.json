@@ -10,7 +10,8 @@
     {
       "src": "1797808271638.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
